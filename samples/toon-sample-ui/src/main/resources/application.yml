@@ -1,0 +1,14 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: toon-sample-ui
+
+toon:
+  strategy:
+    mode: optimized
+    row-encoding-enabled: true
+    typed-row-encoding-enabled: true
+    dictionary-encoding-enabled: true
+    minimum-savings: 1

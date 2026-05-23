@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOON Strategy Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <h1>TOON Strategy Lab</h1>
+        <p>Test reversible JSON compaction for LLM payloads.</p>
+      </div>
+      <button id="loadSample" class="secondary">Load Sample</button>
+    </header>
+
+    <section class="toolbar" aria-label="Strategy controls">
+      <label>
+        Mode
+        <select id="mode">
+          <option value="optimized" selected>Optimized</option>
+          <option value="plain">Plain</option>
+          <option value="streaming">Streaming</option>
+        </select>
+      </label>
+
+      <label class="check">
+        <input id="rowEncoding" type="checkbox" checked>
+        Row encoding
+      </label>
+
+      <label class="check">
+        <input id="typedRowEncoding" type="checkbox" checked>
+        Typed rows
+      </label>
+
+      <label class="check">
+        <input id="dictionaryEncoding" type="checkbox" checked>
+        Dictionary
+      </label>
+
+      <label>
+        Min savings
+        <input id="minimumSavings" type="number" min="0" value="1">
+      </label>
+
+      <button id="encode">Encode</button>
+      <button id="decode" class="secondary">Decode TOON</button>
+    </section>
+
+    <section id="error" class="error" hidden></section>
+
+    <section class="metrics" aria-label="Conversion metrics">
+      <div>
+        <span>JSON chars</span>
+        <strong id="jsonChars">0</strong>
+      </div>
+      <div>
+        <span>TOON chars</span>
+        <strong id="toonChars">0</strong>
+      </div>
+      <div>
+        <span>Estimated tokens</span>
+        <strong id="tokens">0 -> 0</strong>
+      </div>
+      <div>
+        <span>Savings</span>
+        <strong id="savings">0%</strong>
+      </div>
+      <div>
+        <span>Encode time</span>
+        <strong id="timing">0 ms</strong>
+      </div>
+      <div>
+        <span>Round trip</span>
+        <strong id="reversible">-</strong>
+      </div>
+    </section>
+
+    <section class="grid">
+      <label class="panel">
+        <span>JSON input</span>
+        <textarea id="jsonInput" spellcheck="false"></textarea>
+      </label>
+
+      <label class="panel">
+        <span>TOON output</span>
+        <textarea id="toonOutput" spellcheck="false"></textarea>
+      </label>
+    </section>
+
+    <section class="panel decoded">
+      <span>Decoded JSON</span>
+      <textarea id="decodedJson" spellcheck="false" readonly></textarea>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
